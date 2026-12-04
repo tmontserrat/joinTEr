@@ -249,12 +249,12 @@ joinTEr/
     <td align="center" width="33%">
       <img src="assets/hervarium_logo.png" alt="HERVarium" height="90"><br/>
       <strong>HERVarium</strong><br/>
-      <sub>Curated human ERV provirus &amp; solo-LTR catalogue</sub>
+      <sub>Human ERV provirus &amp; solo-LTR catalogue</sub>
     </td>
     <td align="center" width="33%">
       <img src="assets/linepedia_logo.png" alt="LINEpedia" height="90"><br/>
       <strong>LINEpedia</strong><br/>
-      <sub>Curated human LINE-1 insertion &amp; coding catalogue</sub>
+      <sub>Human LINE-1 insertion &amp; coding catalogue</sub>
     </td>
   </tr>
 </table>
