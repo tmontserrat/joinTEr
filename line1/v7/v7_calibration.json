@@ -1,0 +1,40 @@
+{
+  "A": {
+    "trained_on": "B",
+    "native": {
+      "resolved_tolerance": 10,
+      "model_divergence_delta": 9,
+      "require_exact_cross_model": false,
+      "same_age_cross_model": true,
+      "colinear_max_divergence": 18
+    },
+    "geometry": {
+      "min_inverted_length": 35,
+      "short_gap": 4,
+      "short_del": 30,
+      "long_gap": 0,
+      "overlap": 20,
+      "deletion": 85,
+      "divergence": 1
+    }
+  },
+  "B": {
+    "trained_on": "A",
+    "native": {
+      "resolved_tolerance": 50,
+      "model_divergence_delta": 9,
+      "require_exact_cross_model": false,
+      "same_age_cross_model": true,
+      "colinear_max_divergence": 12
+    },
+    "geometry": {
+      "min_inverted_length": 35,
+      "short_gap": 4,
+      "short_del": 30,
+      "long_gap": 0,
+      "overlap": 24,
+      "deletion": 105,
+      "divergence": 1
+    }
+  }
+}

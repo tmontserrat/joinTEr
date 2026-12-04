@@ -1,0 +1,39 @@
+# Portable template configuration for joinTEr v0.8 (ERV module)
+# Override paths with --config or a custom --configfile for any vertebrate genome.
+
+python: "python3"
+params_json: "config/v071_params.json"
+params_tsv: "config/PARAMETERS.tsv"
+
+# Example: Human GRCh38 (Dfam 3.9) — WITH optional RepeatMasker .align layer
+human:
+  fasta: "data/GRCh38.primary_assembly.genome.fa"
+  cons_fa: "data/human_dfam_cons.fa"
+  erv_pkl: "work/erv_fragments.pkl"
+  ne_pkl: "work/non_erv_insertions.pkl"
+  ev_idx_raw: "work/evidence_index.pkl"
+  ev_idx_v07: "work/v06_ev_h39_wg.pkl"
+  fdr_lookup: "config/fdr_lookup_v05.json"
+  k4_split_alts: "work/v071_k4_split_alts_human.tsv"
+  learn_chroms: "ALL"
+  out_dir: "out_v071"
+  id_prefix: "JOINTER_ERV_E"
+
+# Example: Human GRCh38 — WITHOUT optional .align layer (--no-align-evidence)
+human_noalign:
+  out_dir: "out_v071_noalign"
+  id_prefix: "JOINTER_ERV_NOALIGN_E"
+
+# Example: Mouse mm39 portability target (zero tuning, identical parameters)
+mouse:
+  fasta: "data/mouse/mm39_all.fa"
+  cons_fa: "data/mouse/mm39_dfam_ltr_cons.fa"
+  erv_pkl: "data/mouse/mouse_all_erv.pkl"
+  ne_pkl: "data/mouse/mouse_all_non_erv.pkl"
+  ev_idx_raw: "data/mouse/mouse_all_ev_index.pkl"
+  ev_idx_v07: "work/v07_ev_mm_chr1_3.pkl"
+  k4_split_alts: "work/v071_k4_split_alts_mouse.tsv"
+  learn_chroms: "chr1,chr2,chr3"
+  chroms: "chr1,chr2,chr3"
+  out_dir: "out_v071_mouse"
+  id_prefix: "JOINTER_ERV_MM_E"

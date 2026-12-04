@@ -1,0 +1,141 @@
+# Portable, reproducible Snakemake workflow for joinTEr v0.8 (ERV module)
+# Run from erv/ with:
+#   snakemake --cores 3 out_v071/outputs.sha256
+#   snakemake --cores 3 out_v071_noalign/outputs.sha256
+#   snakemake --cores 2 out_v071_mouse/outputs.sha256
+# Then apply the v0.8 second-pass layer and non-ERV nesting relations layer:
+#   python3 scripts/second_pass_layer.py --second-pass-layer-v0 --in-dir out_v071 --out-dir out_v08
+#   python3 scripts/layer_relations_nonERV.py --in-dir out_v08 --out-dir out_v08_relations_layer
+
+configfile: "config.yaml"
+
+PYTHON = config["python"]
+SCRIPTS = "scripts"
+PARAMS_JSON = config["params_json"]
+PARAMS_TSV = config["params_tsv"]
+
+H_OUT = config["human"]["out_dir"]
+HN_OUT = config["human_noalign"]["out_dir"]
+M_OUT = config["mouse"]["out_dir"]
+
+CONTRACT_TABLES = [
+    "elements.tsv",
+    "membership.tsv",
+    "relations.tsv",
+    "alternatives.tsv",
+    "evidence.tsv",
+    "summary.json",
+    "outputs.sha256",
+    "self_audit/run_status.tsv",
+]
+
+
+rule all:
+    input:
+        expand(f"{H_OUT}/{{f}}", f=CONTRACT_TABLES),
+        expand(f"{HN_OUT}/{{f}}", f=CONTRACT_TABLES),
+        expand(f"{M_OUT}/{{f}}", f=CONTRACT_TABLES),
+
+
+rule reconstruct_human:
+    """Full-genome GRCh38 reconstruction WITH optional .align layer + self_audit/."""
+    input:
+        params_json = PARAMS_JSON,
+        erv = config["human"]["erv_pkl"],
+        ne = config["human"]["ne_pkl"],
+        ev = config["human"]["ev_idx_v07"],
+        fdr = config["human"]["fdr_lookup"],
+        k4_alts = config["human"]["k4_split_alts"],
+    output:
+        elements = f"{H_OUT}/elements.tsv",
+        membership = f"{H_OUT}/membership.tsv",
+        relations = f"{H_OUT}/relations.tsv",
+        alternatives = f"{H_OUT}/alternatives.tsv",
+        evidence = f"{H_OUT}/evidence.tsv",
+        summary = f"{H_OUT}/summary.json",
+        sha = f"{H_OUT}/outputs.sha256",
+        status = f"{H_OUT}/self_audit/run_status.tsv",
+    params:
+        fasta = config["human"]["fasta"],
+        prefix = config["human"]["id_prefix"],
+    threads: 3
+    log:
+        "logs/snakemake_reconstruct_human.log"
+    shell:
+        "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "
+        "{PYTHON} {SCRIPTS}/03_reconstruct_neon.py "
+        "--chroms ALL --workers {threads} "
+        "--out-dir {H_OUT} --erv-pkl {input.erv} --ev-idx {input.ev} --ne-pkl {input.ne} "
+        "--params-json {input.params_json} --fdr-lookup {input.fdr} "
+        "--k4-split-alts-tsv {input.k4_alts} "
+        "--fasta '{params.fasta}' --id-prefix {params.prefix} "
+        "--summary-json {output.summary} --watchdog --write-sha256 > {log} 2>&1"
+
+
+rule reconstruct_human_noalign:
+    """Full-genome GRCh38 reconstruction WITHOUT optional .align layer + self_audit/."""
+    input:
+        params_json = PARAMS_JSON,
+        erv = config["human"]["erv_pkl"],
+        ne = config["human"]["ne_pkl"],
+        ev = config["human"]["ev_idx_v07"],
+        fdr = config["human"]["fdr_lookup"],
+        k4_alts = config["human"]["k4_split_alts"],
+    output:
+        elements = f"{HN_OUT}/elements.tsv",
+        membership = f"{HN_OUT}/membership.tsv",
+        relations = f"{HN_OUT}/relations.tsv",
+        alternatives = f"{HN_OUT}/alternatives.tsv",
+        evidence = f"{HN_OUT}/evidence.tsv",
+        summary = f"{HN_OUT}/summary.json",
+        sha = f"{HN_OUT}/outputs.sha256",
+        status = f"{HN_OUT}/self_audit/run_status.tsv",
+    params:
+        fasta = config["human"]["fasta"],
+        prefix = config["human_noalign"]["id_prefix"],
+    threads: 3
+    log:
+        "logs/snakemake_reconstruct_human_noalign.log"
+    shell:
+        "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "
+        "{PYTHON} {SCRIPTS}/03_reconstruct_neon.py "
+        "--chroms ALL --workers {threads} --no-align-evidence "
+        "--out-dir {HN_OUT} --erv-pkl {input.erv} --ev-idx {input.ev} --ne-pkl {input.ne} "
+        "--params-json {input.params_json} --fdr-lookup {input.fdr} "
+        "--k4-split-alts-tsv {input.k4_alts} "
+        "--fasta '{params.fasta}' --id-prefix {params.prefix} "
+        "--summary-json {output.summary} --watchdog --write-sha256 > {log} 2>&1"
+
+
+rule reconstruct_mouse:
+    """Mouse mm39 (chr1-chr3) zero-tuning portability run (no .align, identical parameters)."""
+    input:
+        params_json = PARAMS_JSON,
+        erv = config["mouse"]["erv_pkl"],
+        ne = config["mouse"]["ne_pkl"],
+        ev = config["mouse"]["ev_idx_v07"],
+        k4_alts = config["mouse"]["k4_split_alts"],
+    output:
+        elements = f"{M_OUT}/elements.tsv",
+        membership = f"{M_OUT}/membership.tsv",
+        relations = f"{M_OUT}/relations.tsv",
+        alternatives = f"{M_OUT}/alternatives.tsv",
+        evidence = f"{M_OUT}/evidence.tsv",
+        summary = f"{M_OUT}/summary.json",
+        sha = f"{M_OUT}/outputs.sha256",
+        status = f"{M_OUT}/self_audit/run_status.tsv",
+    params:
+        chroms = config["mouse"]["chroms"],
+        fasta = config["mouse"]["fasta"],
+        prefix = config["mouse"]["id_prefix"],
+    threads: 2
+    log:
+        "logs/snakemake_reconstruct_mouse.log"
+    shell:
+        "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "
+        "{PYTHON} {SCRIPTS}/03_reconstruct_neon.py "
+        "--chroms {params.chroms} --workers {threads} "
+        "--out-dir {M_OUT} --erv-pkl {input.erv} --ev-idx {input.ev} --ne-pkl {input.ne} "
+        "--params-json {input.params_json} --k4-split-alts-tsv {input.k4_alts} "
+        "--fasta '{params.fasta}' --id-prefix {params.prefix} "
+        "--summary-json {output.summary} --watchdog --write-sha256 > {log} 2>&1"

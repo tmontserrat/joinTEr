@@ -1,0 +1,12 @@
+{
+  "chrX_blind": {
+    "label": "strictly blind chrX",
+    "chromosomes": ["chrX"],
+    "fold": {"chrX": "A"}
+  },
+  "post_v6_reuse": {
+    "label": "post-v6 re-use, not blind",
+    "chromosomes": ["chr2", "chr4", "chr6", "chr8", "chr10", "chr12", "chr14", "chr16"],
+    "fold": {"chr2": "A", "chr4": "B", "chr6": "A", "chr8": "B", "chr10": "A", "chr12": "B", "chr14": "A", "chr16": "B"}
+  }
+}

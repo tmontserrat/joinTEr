@@ -1,0 +1,22 @@
+{
+  "div_aligner": {
+    "reverse_order": 0,
+    "discordant_age_rate_delta": [
+      0.0,
+      0.0
+    ],
+    "masked_discordant_max": 0.008928571428571428,
+    "primate_support_delta": 0.0,
+    "passed": true
+  },
+  "both": {
+    "reverse_order": 0,
+    "discordant_age_rate_delta": [
+      0.0,
+      0.0
+    ],
+    "masked_discordant_max": 0.008928571428571428,
+    "primate_support_delta": 0.0,
+    "passed": true
+  }
+}

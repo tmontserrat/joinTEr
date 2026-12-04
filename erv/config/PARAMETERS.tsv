@@ -1,0 +1,104 @@
+parameter	value	biological_meaning	derivation_type	measurement_and_justification
+random_seed	42.0	Fixed RNG seed for deterministic sampling/tie-breaking	design choice	Fixed constant 42 for exact reproducibility
+div_peel_tol	5.7	Max excess % divergence of an excised child TE above host max(div_A,div_B)	measured	95th percentile of child-host div difference inside 1017 X2+TSD silver positives (5.70%), clamped to [5,12]
+div_peel_complete_tol	10.0	Max excess % divergence for a structurally complete/3'-intact mobile TE to be peeled	design choice	10.0% accommodates CpG-accelerated consensus divergence on complete Alu/L1 insertions
+non_erv_min_ov_frac	0.75	Min fraction of a non-ERV TE lying strictly inside gap (end_A, start_B) to excise	design choice	0.75 avoids excising flanking repeats that only clip an ERV edge
+simple_repeat_max_bp	1500.0	Max length (bp) of an annotated Simple_repeat/Low_complexity microsatellite expansion excised inside a gap	design choice	1500 bp accounts for intragenic microsatellite expansions without excising large satellites
+erv_peel_max_rounds	5.0	Maximum iterative inside-out ERV peeling waves	design choice	5 waves handles up to 5-deep ERV-in-ERV nesting; stops early when converged
+erv_peel_solo_min_cov	0.75	Min consensus coverage for a solo LTR to qualify as intact/complete during ERV peeling	design choice	0.75 ensures only nearly full-length solo LTRs are peeled as complete younger insertions
+erv_peel_solo_max_wear	40.0	Max outer-end consensus wear (bp) for intact solo LTR peeling	design choice	40 bp tolerates typical RepeatMasker boundary wear on old solo LTRs
+min_peel_host_frag_bp	40.0	Min length (bp) of each bracketing host fragment required to peel an intervening ERV	design choice	40 bp prevents tiny RepeatMasker micro-hits (e.g. 11 bp LTR edges) from stealing and peeling a full-length proviral LTR
+w_peel_tsd	0.25	Score cost per excised child with its own TSD or complete young TE status	design choice	Small non-zero cost (0.25) ensures excised insertions I are never free (Rule 3)
+w_peel_struct	0.8	Score cost per excised child supported by structure/age without TSD	design choice	Moderate cost (0.80) reflects weaker boundary proof than TSD
+w_peel_weak	2.2	Score cost per weakly supported (incomplete) nested ERV child	design choice	Heavy cost (2.20) prevents arbitrary excision of unrelated fragments
+w_skip_unpeeled_int	3.0	Penalty per unpeeled same-strand, same-class internal fragment skipped by a DP edge	design choice	3.00 prevents DP from jumping over same-provirus sibling internal exons instead of chaining through them
+max_collapsed_gap_int	20000.0	Max collapsed genomic gap (bp) for candidate int->int seams	design choice	20 kb covers even large internal families + unannotated diverged gaps
+max_collapsed_gap_ltr_int	15000.0	Max collapsed genomic gap (bp) for candidate LTR<->int seams	design choice	15 kb covers partial LTR + missing 5'/3' internal sequence
+max_collapsed_gap_ltr_ltr	8000.0	Max collapsed genomic gap (bp) for split-LTR exons	design choice	8 kb covers split LTRs after peeling
+max_raw_span_cluster	60000.0	Max raw genomic distance (bp) to link fragments into the same DP locus cluster	design choice	60 kb allows large nested L1/ERV insertions inside a host locus
+dp_max_skip	6.0	Max unpeeled same-strand fragments skipped by a single laminar DP edge	design choice	6 keeps exact K-best laminar DP fast in dense tandem arrays while permitting inner nesting
+min_ltr_weak_partner_bp	30.0	Min length (bp) for an LTR fragment to join via Tier-3 or sibling-partner link	design choice	30 bp prevents tiny spurious micro-LTR hits from hijacking a 5'/3' LTR slot
+S_base_int_int	-1.5	Baseline log-odds offset for int->int joins	calibrated	Calibrated on dev controls (keeps int_int FDR 0.0141 <= 0.0149)
+S_base_ltr	-1.2	Unified baseline log-odds offset for LTR<->int and split-LTR joins	calibrated	Unified LTR seam baseline (-1.20) after removing rm_id bonus; deletes separate S_base_ltr_ltr parameter
+chance_window_bp	2000000.0	Local genomic window (bp) for Empirical-Bayes compatible-fragment density	design choice	2 Mb balances local TE clustering sensitivity with low Poisson variance
+chance_tau	4.8	Reference -ln(p_chance) threshold for the local-density chance term (Rule 4)	calibrated	4.80 corresponds to ~0.8% local chance probability (reduces mirror FP while preserving >91% SilverPos recall)
+chance_min	-5.0	Lower clip of S_chance (nats)	design choice	-5.0 caps penalty in ultra-dense tandem regions
+chance_max	6.5	Upper clip of S_chance (nats)	design choice	+6.5 prevents extreme rarity from overriding large unexplained extra DNA
+div_sigma_sys	0.035	Systematic SD of RepeatMasker divergence between parts of one provirus	design choice	3.5% accounts for consensus-distance variation between LTR and internal regions
+div_z_free	1.15	Free z-score band before divergence discordance penalty applies	measured	90th percentile of within-provirus z_div on SilverPos (1.15)
+w_age	1.4	Penalty slope per unit z_div above div_z_free	calibrated	Separates true same-age pieces from independent insertions of different age
+relabel_min_host_bits	20.0	Min nhmmer host bitscore for absorbing a competition-relabelled non-ERV row	design choice	Matches v1.1 competition-relabel rule (20 bits)
+relabel_min_margin_bits	10.0	Min nhmmer margin (host - own bits) for absorbing a competition non-ERV row	design choice	Matches v1.1 competition-relabel rule (10 bits)
+d_free_jitter	40.0	Alignment edge jitter (bp) exempt from deletion penalty	design choice	40 bp absorbs RepeatMasker alignment end noise
+w_del_open	0.6	Fixed open penalty for an unsupported internal deletion > d_free_jitter	calibrated	Ensures deletions D are never free while preserving real internal deletions
+w_del_log_kb	1.1	Concave log-length deletion penalty weight: w * ln(1 + D/500)	calibrated	Concave scaling matches heavy-tailed proviral deletion lengths on SilverPos
+r_extra_tol	200.0	Unexplained extra sequence tolerance (bp) before extra-DNA penalty	measured	max(200, 95th percentile of r_extra on SilverPos int->int (161 bp) and LTR-int (7 bp))
+w_extra_open	1.2	Fixed open penalty for unexplained extra sequence > r_extra_tol	calibrated	Penalizes unmodelled DNA between fragments
+w_extra_per_kb	3.2	Linear penalty per kb of unexplained extra sequence above r_extra_tol	calibrated	Steep (3.20/kb) rejects independent copies separated by intergenic DNA
+ov_tol	100.0	Consensus overlap tolerance (bp) before restart penalty applies	measured	95th percentile of benign RepeatMasker boundary overlap on SilverPos (132 bp)
+w_restart_open	3.5	Fixed open penalty for consensus restart/duplication not in Class F	calibrated	Strongly penalizes tandem copy restarts (Rule 1 & Rule 5)
+w_restart_per_500bp	3.0	Linear penalty per 500 bp of non-defect consensus overlap/restart	calibrated	Rejects SilverNeg restarts (FP rate on SilverNeg < 1%)
+w_end_tsd_tight	2.97	Chain-level bonus for tight exact 5/6 bp outer TSD on a 5LTR-int-3LTR element	measured	Empirical log-odds ln(0.595/0.031) = 2.97 on 600 SilverPos
+w_end_tsd_std	1.5	Chain-level bonus for standard +-10 bp exact 5/6 bp outer TSD	measured	Empirical log-odds ln(0.618/0.071) = 2.16 on 600 SilverPos
+w_end_x2	2.5	Chain-level bonus when X2 LTRharvest/LTR_FINDER confirms outer 5'/3' LTR pair	design choice	2.50 rewards independent de novo structural detection
+w_end_ltr_concordant	2.2	Chain-level bonus when global 5'-3' LTR identity exceeds div-stratified independent P90	measured	Calibrated on 600 SilverPos vs 600 independent solo-LTR pairs
+w_end_ltr_discordant	-2.5	Chain-level penalty when global 5'-3' LTR identity is far below independent expectation	measured	Penalizes chimeric adoption of an unrelated LTR (-2.50)
+ltr_id_p90_intercept	97.06	Intercept (%) of divergence-stratified independent-pair P90 global LTR identity curve	measured	Linear fit across divergence bins on 600 independent solo-LTR pairs (97.06%)
+ltr_id_p90_slope	0.767	Slope (% per % div) of divergence-stratified independent-pair P90 global LTR identity curve	measured	Linear fit across divergence bins on 600 independent solo-LTR pairs (0.767)
+ltr_id_discordant_margin	12.0	Drop (%) below P90_indep(div) flagging discordant LTR pairs	design choice	12.0% below div-expected independent P90 flags discordant LTR pairs
+alt_margin	5.0	Score window (nats) below best partition for reporting alternatives in alternatives.tsv	design choice	5.0 nats (~e^-5 < 0.7% posterior ratio) captures all plausible runner-ups
+alt_max_k	5.0	Maximum number of alternative partitions retained per locus	design choice	Top 5 partitions keeps alternatives.tsv compact and readable
+T4_margin	2.0	Element-level score margin below which an element is graded T4 (ambiguous)	design choice	2.0 nats (~12% posterior weight on runner-up changing this element)
+T4_min_seam	0.5	Weakest seam score below which a multi-fragment element without independent proof is T4	design choice	0.5 nats flags borderline joins
+T1_max_wear	25.0	Max outer-end consensus wear (bp) for T1 proven-ends grade on 5LTR-int-3LTR	design choice	25 bp ensures TSD is measured near true viral integration ends
+T1_solo_max_wear	15.0	Max outer-end consensus wear (bp) for T1 proven-ends grade on solo_LTR	design choice	15 bp with tight TSD keeps solo-LTR T1 false-positive rate low
+fdr_t4_threshold	0.05	Task-1 opposite-strand empirical FDR cutoff above which unsupported joins move to T4	calibrated	5% empirical FDR threshold from Task 1 (LTR-int <3.0, LTR_LTR <2.0, int_int <1.0) moves uncertain joins to T4 without deleting them
+self_tsd_delta_out	1.0	Max outer boundary offset (bp) for self-TSD direct repeat flanking both LTR edges	measured	1 bp outer offset maximizes solo sensitivity at <= 1.5% false-veto rate on T1 proviruses
+self_tsd_delta_in	0.0	Max inner boundary offset (bp) for self-TSD direct repeat	measured	0 bp inner offset prevents false matches inside PBS/PPT junctions
+self_tsd_max_wear	10.0	Max consensus wear (bp) on both LTR edges to apply self-TSD veto	measured	10 bp ensures both LTR edges represent true integration boundaries
+w_self_tsd_veto	3.03	Empirical log-odds penalty (nats) applied to LTR-int seams carrying a calibrated self-TSD	measured	ln(0.2741 / 0.0133) = 3.03 nats from Task 2 calibration on 10,824 T1 proviral LTRs vs 10,000 intact solo LTRs
+primate_ltr_same_piece_min_m	-60.0	Minimum missing-consensus coordinate m (bp) to classify an LTR-LTR seam as consecutive pieces of the same LTR in v0.4.1 primate integration	design choice	-60 bp allows normal RepeatMasker alignment boundary overlap while excluding consensus restarts (anything below -60 bp goes to group (b) T4 conflict)
+primate_ltr_same_piece_max_cov	1.15	Maximum combined aligned consensus coverage (sum of fragment consensus lengths / model length) for an LTR-LTR seam to be classified as pieces of the same LTR in v0.4.1	design choice	1.15x allows modest alignment jitter around one LTR length while sending excess/ambiguous two-LTR spans to group (b) T4 conflict
+w_fam_compat	0.80	Penalty slope per log-odds unit below 3.0 in the genome-learned model-compatibility graph	design choice	Smoothly penalizes low-support model pairs without hand-made partner tiers
+w_fam_nonsib	5.00	Fixed family penalty (nats) when scoring non-sibling/unaligned same-class seams without a compatibility bonus	design choice	Calibrated with S_base_int_int=-1.5 (6.5-1.5-5.0=0.0) so unaligned non-sibling int-int seams require domain or outer-end support while LTR-int mosaic seams still score cleanly
+enable_v06_peel_skip_and_cost	1.0	v0.6 P1: deduplicate nested peeled-ERV excision cost and ignore skipped frags inside peeled ERVs	design choice	Enabled in v0.6 (commit 172c5a2) to prevent double-charging nested ERV-in-ERV peel costs
+enable_v06_joint_multi_erv_peel	1.0	v0.6 P2: allow joint peeling of up to 6 strong nested ERV children between one host pair	design choice	Enabled in v0.6 (commit 172c5a2) to rescue hosts interrupted by multiple adjacent nested ERVs
+enable_v06_long_solo_wear	1.0	v0.6 P3: length-proportional wear allowance (15% of mlen) for peeling intact solo LTRs >=800 bp with cov>=0.85	design choice	Enabled in v0.6 (commit 172c5a2) to recover peeling of long intact solo LTRs (e.g. LTR7/HERVK)
+enable_v06_f2_per_key_guard	1.0	v0.6 C1: restrict widened +-45bp/|m|<=60 F2 application strictly to homology-backed keys (count-only stays |m|<=50)	design choice	Enabled in v0.6 (commit 172c5a2) after audit found count-only keys at |m|=51..60 lacked BLASTN verification
+enable_v06_drop_non_erv_singletons	1.0	v0.6 C3: drop unjoined competition-relabelled non-ERV singletons from published elements.tsv	design choice	Enabled in v0.6 (commit 172c5a2) so published output contains ERV elements only
+enable_v07_per_term_demotion	1.0	v0.7: post-DP second-pass per-term T3->T4 demotion for hidden subpopulations inside healthy bins (tiers only, never partitions)	calibrated	Decided in v0.6 quick audit §C2 on h39_dev (demotion beats scoring-weight edits: 0 complete lost, 0 collateral)
+v07_demote_material_frac	0.25	Fixed materiality threshold (|term| >= 0.25 * score on score>0 seams) for A2 per-term FDR and T3->T4 demotion	design choice	Pre-registered in v0.6 quick audit §A2 and fixed before v0.7 runs
+v07_demote_min_same	60.0	Minimum same-strand joins in healthy bins to flag a per-term cell for T3->T4 demotion (cells with <60 are UNCALIBRATED and do not demote)	design choice	Raised from 15 (v0.7) to 60 in TEjoiner-ERV v0.7.1 §3 to match C6/A6 minimum (0/60 -> u95=4.87%<=5%) so rare zero-opp priors are UNCALIBRATED rather than demoted
+v07_demote_fdr_u95_thresh	0.05	Poisson upper 95% opp/same FDR cutoff above which a healthy-bin per-term cell triggers T3->T4 demotion	calibrated	Matches 5% empirical FDR anchor used throughout HERVarium (Task 1 & A2)
+enable_v07_fix_k4_tsd	1.0	v0.7: remove spurious OR tsd5_tight / OR tsd5_exact fallback for k_fam==4 in _eval_fam_tsd	design choice	Decided in v0.6 quick audit §A3/§C3 (cuts k=4 shifted-flank TSD null in half: 3.27%->1.95% complete, 3.57%->1.90% solo)
+enable_v07_solo_t1_r7	1.0	v0.7: calibrated solo-LTR T1 criterion R7_k5_d2_w10 (k=4 d_out=1 w<=10; k=5 d_out=2 w<=10; k=6 tsd6_tight w<=15)	calibrated	Selected on h39_dev in §C3 as minimal rule clearing shifted-flank TSD FDR u95<=5% (4.19% dev, 2.96% mouse)
+v07_solo_r7_k4_delta_out	1.0	Max outer boundary offset (bp) for k=4 solo-LTR T1 self-TSD check under rule R7	calibrated	Selected in §C3 on h39_dev (matches existing self_tsd_delta_out=1)
+v07_solo_r7_k4_max_wear	10.0	Max outer consensus wear (bp) for k=4 solo-LTR T1 under rule R7	calibrated	Selected in §C3 on h39_dev
+v07_solo_r7_k5_delta_out	2.0	Max outer boundary offset (bp) for k=5 solo-LTR T1 self-TSD check under rule R7	calibrated	Selected in §C3 on h39_dev as minimal tightening bringing solo-LTR T1 TSD FDR u95 below 5%
+v07_solo_r7_k5_max_wear	10.0	Max outer consensus wear (bp) for k=5 solo-LTR T1 under rule R7	calibrated	Selected in §C3 on h39_dev
+v07_solo_r7_k6_max_wear	15.0	Max outer consensus wear (bp) for k=6 solo-LTR T1 (tsd6_tight) under rule R7	calibrated	Selected in §C3 on h39_dev (unchanged from v0.6 T1_solo_max_wear=15)
+enable_narrow_short_flank_peel	1.0	v0.7: allow peeling strictly contained tsd/complete non-stolen ERV children bracketed by one 15-39 bp flank and one >=40 bp same-model partner	calibrated	Validated on h39_dev in §C4 (0/799 brackets u95=0.38%, 0/326 DP joins u95=0.92%, 0 outside changes); replaces B1 attach-only
+min_narrow_peel_host_frag_bp	15.0	Lower length bound (bp) for the short host flank in narrow short-flank peeling	measured	Settled by pre-registered step-down cascade §C6 on h39_dev: 10-14 bp not demonstrable (0/55, n<60, u95=5.60%>5%); 1-10 bp have 0 RepeatMasker fragments
+narrow_peel_max_m	3.0	Max |m| (bp) required for a narrow short-flank peel bracket	design choice	Fixed in §C4 narrow-class specification to require exact consensus continuity
+narrow_peel_max_g_coll	20.0	Max collapsed gap g_coll (bp) required for a narrow short-flank peel bracket	design choice	Fixed in §C4 narrow-class specification to require tight post-peel closure
+enable_v07_b2_alternatives	1.0	v0.7: emit HERVd-style B2 alternatives (short-flank near-misses & complementary-LTR exact-break pairs) in alternatives.tsv without changing primary calls	design choice	Validated in §B2 (0/754 human, 0/236 mouse opp-strand noise; 0 primary changes)
+enable_v07_qa_columns	1.0	v0.7: emit QA-only columns member_div_range and cons_region_effect_flag in elements.tsv (never scoring terms)	design choice	Decided in §A7 (raw .out divergence stays in S_age/peeling; QA flags expose regional consensus effects)
+v07_cons_reg_win_bp	100.0	Consensus window width (bp) for QA-only consensus-region-effect detection	design choice	Matches §A7.3 consensus divergence profile windowing
+v07_cons_reg_min_frags	30.0	Min fragments overlapping >=40 bp of a consensus window to compute window median divergence	design choice	Matches §A7.3 minimum sample size per 100 bp window
+v07_cons_reg_min_wins	5.0	Min qualifying 100 bp windows per model to flag consensus-region-effect windows	design choice	Matches §A7.3 minimum qualifying windows per model
+v07_cons_reg_excess_pp	5.0	Excess median divergence (pp) above model median flagging a consensus-region-effect window (QA-only)	design choice	Matches §A7.3 regional divergence inflation threshold
+enable_v07_output_contract	1.0	v0.7: add demotion_reason + QA columns to elements.tsv and primary_element_id/reason_code/flagged_term/flagged_term_value to alternatives.tsv	design choice	Specified in v0.7 brief §2.3 (ensures every T4 element has >=1 explicit row in alternatives.tsv)
+enable_v07_self_audit	1.0	v0.7: run automated A2-A6 self-audit at end of every run -> self_audit/	design choice	Specified in v0.7 brief §2.4 (ported from v06_quick_audits)
+a6_n_min_seam_group	100.0	A6 self-audit floor: min score>0 same-strand joins per primary seam group (else UNCALIBRATED)	design choice	Fixed in v0.6 quick audit §A6
+a6_n_min_term	60.0	A6 self-audit floor: min healthy-bin same-strand joins for a per-term check (0/60 -> u95=4.87%<=5%)	design choice	Fixed in v0.6 quick audit §A6
+a6_n_min_tsd_elig	50.0	A6 self-audit floor: min low-wear complete elements for TSD null calibration (else UNCALIBRATED)	design choice	Fixed in v0.6 quick audit §A6
+a6_n_min_ltr_pairs	50.0	A6 self-audit floor: min aligned same-model T1-T3 complete elements for A4 LTR concordance (else UNCALIBRATED)	design choice	Fixed in v0.6 quick audit §A6
+a6_fdr_max	0.05	A6 self-audit ceiling: max acceptable healthy-bin per-term FDR before flagging DEGRADED	design choice	Matches 5% empirical FDR standard in §A6
+a6_tsd_t1_fdr_max	0.15	A6 self-audit ceiling: max acceptable implied mixture TSD FDR on eligible complete elements before flagging DEGRADED	design choice	Fixed in v0.6 quick audit §A6
+a6_ltr_t1_rbm_min	0.75	A6 self-audit floor: min strand-agnostic Reciprocal Best Match rate on T1 complete LTR pairs before flagging DEGRADED	design choice	Fixed in v0.6 quick audit §A6
+a4_rbm_tie_credit	0.5	Credit awarded in A4 strand-agnostic Reciprocal Best Match when observed 5'-3' LTR identity exactly ties the best +-50 kb distractor	design choice	Fixed in TEjoiner-ERV v0.7.1 §2: ties count as 0.5 (neither a failure nor a full win)
+enable_v071_uncalibrated_cells	1.0	v0.7.1: mark healthy-bin per-term cells with n_same<60 as UNCALIBRATED (reported with counts, no demotion)	design choice	Fixed in TEjoiner-ERV v0.7.1 §3 (prevents low-N cells such as 0/30 and 0/36 from demoting T3 elements)
+enable_v071_a6_post_demotion	1.0	v0.7.1: evaluate A6 hidden-subpopulation check on published T1-T3 after demotion while keeping raw pre-demotion A2 table as info	design choice	Fixed in TEjoiner-ERV v0.7.1 §2
+enable_v071_a4_rbm_tie_half	1.0	v0.7.1: count exact A4 RBM ties as a4_rbm_tie_credit (0.5)	design choice	Fixed in TEjoiner-ERV v0.7.1 §2
+enable_v071_output_contract	1.0	v0.7.1: add alt_source column (engine_dp, engine_t4_trace, engine_b2, v06_to_v07_transition) to alternatives.tsv	design choice	Fixed in TEjoiner-ERV v0.7.1 §1a & §4
+enable_v071_k4_split_alts	1.0	v0.7.1: append v0.6 joined readings of k4_fix_split partitions to alternatives.tsv with alt_source=v06_to_v07_transition	design choice	Fixed in TEjoiner-ERV v0.7.1 §1a (primary calls unchanged)

@@ -1,0 +1,1528 @@
+{
+  "evaluation_folds": {
+    "A": {
+      "trained_on": "B",
+      "alignment_policy": {
+        "coverage": 0.75,
+        "identity": 0.83,
+        "uniqueness": 0.16,
+        "enabled": true
+      },
+      "gap_policy": {
+        "residual": 60,
+        "younger": 3,
+        "weak_children": true
+      },
+      "training": {
+        "align": {
+          "one_unresolved": {
+            "pass": 177,
+            "n": 177
+          },
+          "both_unresolved": {
+            "pass": 177,
+            "n": 177
+          },
+          "short_unresolved": {
+            "pass": 177,
+            "n": 177
+          },
+          "reverse_order": {
+            "pass": 0,
+            "n": 329
+          },
+          "discordant_age_bin": {
+            "pass": 0,
+            "n": 336
+          }
+        },
+        "peel": {
+          "weak_opposite": {
+            "pass": 102,
+            "n": 177
+          },
+          "weak_younger": {
+            "pass": 51,
+            "n": 177
+          },
+          "independent_tandem": {
+            "pass": 177,
+            "n": 177
+          }
+        }
+      },
+      "evaluation": {
+        "align": {
+          "one_unresolved": {
+            "pass": 176,
+            "n": 177
+          },
+          "both_unresolved": {
+            "pass": 176,
+            "n": 177
+          },
+          "short_unresolved": {
+            "pass": 177,
+            "n": 177
+          },
+          "reverse_order": {
+            "pass": 0,
+            "n": 325
+          },
+          "discordant_age_bin": {
+            "pass": 0,
+            "n": 336
+          }
+        },
+        "peel": {
+          "weak_opposite": {
+            "pass": 100,
+            "n": 177
+          },
+          "weak_younger": {
+            "pass": 54,
+            "n": 177
+          },
+          "independent_tandem": {
+            "pass": 177,
+            "n": 177
+          }
+        }
+      },
+      "grid_training": {
+        "alignment": [
+          {
+            "policy": {
+              "coverage": 0.65,
+              "identity": 0.7,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 5,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.65,
+              "identity": 0.7,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 4,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.65,
+              "identity": 0.77,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 2,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.65,
+              "identity": 0.77,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 2,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.65,
+              "identity": 0.83,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 0,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.65,
+              "identity": 0.83,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 0,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.75,
+              "identity": 0.7,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 5,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.75,
+              "identity": 0.7,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 4,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.75,
+              "identity": 0.77,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 2,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.75,
+              "identity": 0.77,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 2,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.75,
+              "identity": 0.83,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 0,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.75,
+              "identity": 0.83,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 0,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.85,
+              "identity": 0.7,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 3,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.85,
+              "identity": 0.7,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 3,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.85,
+              "identity": 0.77,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 1,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.85,
+              "identity": 0.77,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 1,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.85,
+              "identity": 0.83,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 0,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.85,
+              "identity": 0.83,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 329
+              },
+              "discordant_age_bin": {
+                "pass": 0,
+                "n": 336
+              }
+            }
+          }
+        ],
+        "peeling": [
+          {
+            "policy": {
+              "residual": 20,
+              "younger": 3,
+              "weak_children": true
+            },
+            "counts": {
+              "weak_opposite": {
+                "pass": 53,
+                "n": 177
+              },
+              "weak_younger": {
+                "pass": 0,
+                "n": 177
+              },
+              "independent_tandem": {
+                "pass": 177,
+                "n": 177
+              }
+            }
+          },
+          {
+            "policy": {
+              "residual": 20,
+              "younger": 5,
+              "weak_children": true
+            },
+            "counts": {
+              "weak_opposite": {
+                "pass": 53,
+                "n": 177
+              },
+              "weak_younger": {
+                "pass": 0,
+                "n": 177
+              },
+              "independent_tandem": {
+                "pass": 177,
+                "n": 177
+              }
+            }
+          },
+          {
+            "policy": {
+              "residual": 40,
+              "younger": 3,
+              "weak_children": true
+            },
+            "counts": {
+              "weak_opposite": {
+                "pass": 53,
+                "n": 177
+              },
+              "weak_younger": {
+                "pass": 0,
+                "n": 177
+              },
+              "independent_tandem": {
+                "pass": 177,
+                "n": 177
+              }
+            }
+          },
+          {
+            "policy": {
+              "residual": 40,
+              "younger": 5,
+              "weak_children": true
+            },
+            "counts": {
+              "weak_opposite": {
+                "pass": 53,
+                "n": 177
+              },
+              "weak_younger": {
+                "pass": 0,
+                "n": 177
+              },
+              "independent_tandem": {
+                "pass": 177,
+                "n": 177
+              }
+            }
+          },
+          {
+            "policy": {
+              "residual": 60,
+              "younger": 3,
+              "weak_children": true
+            },
+            "counts": {
+              "weak_opposite": {
+                "pass": 102,
+                "n": 177
+              },
+              "weak_younger": {
+                "pass": 51,
+                "n": 177
+              },
+              "independent_tandem": {
+                "pass": 177,
+                "n": 177
+              }
+            }
+          },
+          {
+            "policy": {
+              "residual": 60,
+              "younger": 5,
+              "weak_children": true
+            },
+            "counts": {
+              "weak_opposite": {
+                "pass": 102,
+                "n": 177
+              },
+              "weak_younger": {
+                "pass": 25,
+                "n": 177
+              },
+              "independent_tandem": {
+                "pass": 177,
+                "n": 177
+              }
+            }
+          }
+        ]
+      }
+    },
+    "B": {
+      "trained_on": "A",
+      "alignment_policy": {
+        "coverage": 0.65,
+        "identity": 0.83,
+        "uniqueness": 0.16,
+        "enabled": true
+      },
+      "gap_policy": {
+        "residual": 60,
+        "younger": 3,
+        "weak_children": true
+      },
+      "training": {
+        "align": {
+          "one_unresolved": {
+            "pass": 177,
+            "n": 177
+          },
+          "both_unresolved": {
+            "pass": 177,
+            "n": 177
+          },
+          "short_unresolved": {
+            "pass": 177,
+            "n": 177
+          },
+          "reverse_order": {
+            "pass": 0,
+            "n": 325
+          },
+          "discordant_age_bin": {
+            "pass": 0,
+            "n": 336
+          }
+        },
+        "peel": {
+          "weak_opposite": {
+            "pass": 100,
+            "n": 177
+          },
+          "weak_younger": {
+            "pass": 54,
+            "n": 177
+          },
+          "independent_tandem": {
+            "pass": 177,
+            "n": 177
+          }
+        }
+      },
+      "evaluation": {
+        "align": {
+          "one_unresolved": {
+            "pass": 177,
+            "n": 177
+          },
+          "both_unresolved": {
+            "pass": 177,
+            "n": 177
+          },
+          "short_unresolved": {
+            "pass": 177,
+            "n": 177
+          },
+          "reverse_order": {
+            "pass": 0,
+            "n": 329
+          },
+          "discordant_age_bin": {
+            "pass": 0,
+            "n": 336
+          }
+        },
+        "peel": {
+          "weak_opposite": {
+            "pass": 102,
+            "n": 177
+          },
+          "weak_younger": {
+            "pass": 51,
+            "n": 177
+          },
+          "independent_tandem": {
+            "pass": 177,
+            "n": 177
+          }
+        }
+      },
+      "grid_training": {
+        "alignment": [
+          {
+            "policy": {
+              "coverage": 0.65,
+              "identity": 0.7,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 4,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.65,
+              "identity": 0.7,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 4,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.65,
+              "identity": 0.77,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 1,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.65,
+              "identity": 0.77,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 1,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.65,
+              "identity": 0.83,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 0,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.65,
+              "identity": 0.83,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 0,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.75,
+              "identity": 0.7,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 3,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.75,
+              "identity": 0.7,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 3,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.75,
+              "identity": 0.77,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 1,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.75,
+              "identity": 0.77,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 1,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.75,
+              "identity": 0.83,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 0,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.75,
+              "identity": 0.83,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 0,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.85,
+              "identity": 0.7,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 2,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.85,
+              "identity": 0.7,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 2,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.85,
+              "identity": 0.77,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 1,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.85,
+              "identity": 0.77,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 1,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.85,
+              "identity": 0.83,
+              "uniqueness": 0.08,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 0,
+                "n": 336
+              }
+            }
+          },
+          {
+            "policy": {
+              "coverage": 0.85,
+              "identity": 0.83,
+              "uniqueness": 0.16,
+              "enabled": true
+            },
+            "counts": {
+              "one_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "both_unresolved": {
+                "pass": 176,
+                "n": 177
+              },
+              "short_unresolved": {
+                "pass": 177,
+                "n": 177
+              },
+              "reverse_order": {
+                "pass": 0,
+                "n": 325
+              },
+              "discordant_age_bin": {
+                "pass": 0,
+                "n": 336
+              }
+            }
+          }
+        ],
+        "peeling": [
+          {
+            "policy": {
+              "residual": 20,
+              "younger": 3,
+              "weak_children": true
+            },
+            "counts": {
+              "weak_opposite": {
+                "pass": 46,
+                "n": 177
+              },
+              "weak_younger": {
+                "pass": 0,
+                "n": 177
+              },
+              "independent_tandem": {
+                "pass": 177,
+                "n": 177
+              }
+            }
+          },
+          {
+            "policy": {
+              "residual": 20,
+              "younger": 5,
+              "weak_children": true
+            },
+            "counts": {
+              "weak_opposite": {
+                "pass": 46,
+                "n": 177
+              },
+              "weak_younger": {
+                "pass": 0,
+                "n": 177
+              },
+              "independent_tandem": {
+                "pass": 177,
+                "n": 177
+              }
+            }
+          },
+          {
+            "policy": {
+              "residual": 40,
+              "younger": 3,
+              "weak_children": true
+            },
+            "counts": {
+              "weak_opposite": {
+                "pass": 46,
+                "n": 177
+              },
+              "weak_younger": {
+                "pass": 0,
+                "n": 177
+              },
+              "independent_tandem": {
+                "pass": 177,
+                "n": 177
+              }
+            }
+          },
+          {
+            "policy": {
+              "residual": 40,
+              "younger": 5,
+              "weak_children": true
+            },
+            "counts": {
+              "weak_opposite": {
+                "pass": 46,
+                "n": 177
+              },
+              "weak_younger": {
+                "pass": 0,
+                "n": 177
+              },
+              "independent_tandem": {
+                "pass": 177,
+                "n": 177
+              }
+            }
+          },
+          {
+            "policy": {
+              "residual": 60,
+              "younger": 3,
+              "weak_children": true
+            },
+            "counts": {
+              "weak_opposite": {
+                "pass": 100,
+                "n": 177
+              },
+              "weak_younger": {
+                "pass": 54,
+                "n": 177
+              },
+              "independent_tandem": {
+                "pass": 177,
+                "n": 177
+              }
+            }
+          },
+          {
+            "policy": {
+              "residual": 60,
+              "younger": 5,
+              "weak_children": true
+            },
+            "counts": {
+              "weak_opposite": {
+                "pass": 100,
+                "n": 177
+              },
+              "weak_younger": {
+                "pass": 24,
+                "n": 177
+              },
+              "independent_tandem": {
+                "pass": 177,
+                "n": 177
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
