@@ -1,6 +1,10 @@
-# LINEpedia v8 · Catàleg de genoma complet
+# LINEpedia · Genome-Wide Production Summary
 
-## Resum executiu
+> **Note (`v0.9.1` update):** The `v0.9.1` engine (`line1/v091/`) has been evaluated across all 23 main human chromosomes (`chr1–22 + chrX`; `914,556` RepeatMasker L1 fragments → **`673,674` reconstructed elements**, **`10,795` explicit 5′ inversions**, **`8,132` full-consensus-span L1s**, and **`246,555` parent→child nesting links**; see [`BENCHMARK_LINE1.md`](BENCHMARK_LINE1.md)). Below is the archived full 24-chromosome (`+chrY`) production audit from the preceding `v8` release.
+
+---
+
+## Archived LINEpedia v8 · 24-Chromosome Production Audit (`chr1–22, chrX, chrY`)
 
 S’ha executat el motor congelat de LINEpedia v8 amb els sis interruptors activats als 24 cromosomes de GRCh38 (chr1–22, chrX i chrY), amb RepeatMasker 4.1.8 i Dfam 3.9. S’han assignat **923.172 fragments** a **672.483 elements**, amb **8.657 inversions 5′** i **249.748 relacions de niament**. La distribució de longituds de les duplicacions del lloc diana (TSD) s’ha estimat a partir de 29.606 fragments elegibles dels 24 cromosomes.
 
