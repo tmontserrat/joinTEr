@@ -32,8 +32,8 @@ What RepeatMasker gives you (5 separate rows on the chromosome):
 
 What joinTEr reconstructs (1 complete host insertion + 2 nested children):
   ├── Host ERV insertion:  [5' LTR ━━━ internal body ━━━ 3' LTR]   (flanked by matching TSDs)
-  │     ├── nested inside: [young Alu]                              (inserted later)
-  │     └── nested inside: [young L1]                               (inserted later)
+        ├── nested inside: [young Alu]                              (inserted later)
+        └── nested inside: [young L1]                               (inserted later)
 ```
 
 **joinTEr** stitches those fragments back into complete biological insertions, explains *why* every join was made, records which elements jumped inside which, and tells you how confident each call is.
