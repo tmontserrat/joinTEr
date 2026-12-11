@@ -31,7 +31,7 @@ What RepeatMasker gives you (5 separate rows on the chromosome):
   [5' LTR]  [internal piece 1]  --- [young Alu] --- [young L1] ---  [internal piece 2]  [3' LTR]
 
 What joinTEr reconstructs (1 complete host insertion + 2 nested children):
-  ├── Host ERV insertion:  [5' LTR ━━━ internal body ━━━ 3' LTR]   (flanked by matching TSDs)
+  └─── Host ERV insertion:  [5' LTR ━━━ internal body ━━━ 3' LTR]   (flanked by matching TSDs)
         ├── nested inside: [young Alu]                              (inserted later)
         └── nested inside: [young L1]                               (inserted later)
 ```
